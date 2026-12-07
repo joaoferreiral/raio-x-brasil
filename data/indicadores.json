@@ -26,7 +26,7 @@
           "texto": "Inflação menor não quer dizer preços menores. Quer dizer que os preços sobem mais devagar. O que subiu antes continua mais caro."
         },
         {
-          "texto": "Cada família tem a sua inflação, porque cada uma compra coisas diferentes. Em 12 meses até set/2026, alimentação e bebidas subiram 4,66%, um pouco acima da média.",
+          "texto": "Cada família tem a sua inflação, porque cada uma compra coisas diferentes. Em 12 meses até out/2026, alimentação e bebidas subiram 5,73%, acima da média de 4,63%.",
           "fonte": {
             "nome": "IBGE, IPCA (tabela 7060)",
             "url": "https://sidra.ibge.gov.br/tabela/7060"
@@ -63,7 +63,7 @@
           }
         },
         {
-          "texto": "O que pesa de verdade é o [[Juro real]]: a Selic menos a inflação. Em out/2026, com Selic de 13,75% e inflação de 4,58%, o juro real ficou perto de 9% ao ano."
+          "texto": "O que pesa de verdade é o [[Juro real]]: a Selic menos a inflação. Em out/2026, com Selic de 13,75% e inflação de 4,63%, o juro real ficou perto de 9% ao ano."
         }
       ]
     },
