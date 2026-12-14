@@ -72,7 +72,8 @@ jobs:
           # Primeira segunda do mês: revisão mensal dos dados que mudam devagar.
           [ "$dia" = 1 ] && [ "$(TZ=America/Recife date +%-d)" -le 7 ] && echo "mensal=sim" >> "$GITHUB_OUTPUT" || true
       - name: Pesquisar novidades e atualizar os dados
-        if: env.TEM_TOKEN == 'true' && steps.hoje.outputs.roda == 'true'
+        # PAUSADA desde 2026-12-14. Para religar, apague o "false && " da linha abaixo.
+        if: false && env.TEM_TOKEN == 'true' && steps.hoje.outputs.roda == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
