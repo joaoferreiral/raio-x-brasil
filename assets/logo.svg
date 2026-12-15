@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 7 42 30">
+  <defs>
+    <clipPath id="cima"><rect x="0" y="-12" width="56" height="44"/></clipPath>
+    <clipPath id="baixo"><rect x="0" y="32" width="56" height="44"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#319862" stroke-width="2" stroke-linecap="round">
+    <path d="M8.5 17v-2a6.5 6.5 0 0 1 6.5-6.5h2M8.5 27v2a6.5 6.5 0 0 0 6.5 6.5h2"/>
+    <path d="M39 8.5h2a6.5 6.5 0 0 1 6.5 6.5v2M47.5 27v2a6.5 6.5 0 0 1-6.5 6.5h-2"/>
+  </g>
+  <g clip-path="url(#cima)">
+    <rect x="12" y="12" width="32" height="20" rx="3" fill="#319862"/>
+    <path d="M28 14.5 41 22 28 29.5 15 22Z" fill="#EDB711"/>
+    <circle cx="28" cy="22" r="4.5" fill="#2A4E8F"/>
+  </g>
+  <g clip-path="url(#baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="12.75" y="12.75" width="30.5" height="18.5" rx="2.25" stroke="#319862"/>
+    <path d="M28 15.4 39.5 22 28 28.6 16.5 22Z" stroke="#EDB711"/>
+    <circle cx="28" cy="22" r="3.75" stroke="#2A4E8F"/>
+  </g>
+  <path class="barra" d="M12 22h32" stroke="#319862" stroke-width="2" stroke-linecap="round" transform="translate(0 10)" opacity="0"/>
+</svg>

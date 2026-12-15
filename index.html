@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raio-X Brasil · impostos, gastos e indicadores sem complicação</title>
+  <title>Raio-X do Brasil · impostos, gastos e indicadores sem complicação</title>
   <meta name="description" content="Impostos, gastos do governo e indicadores da economia explicados em linguagem simples. Atualizado todo dia com dados oficiais do Banco Central, IBGE e Tesouro.">
-  <meta property="og:title" content="Raio-X Brasil">
+  <meta property="og:title" content="Raio-X do Brasil">
   <meta property="og:description" content="O Brasil em números, sem complicação. Impostos, gastos e indicadores atualizados todo dia.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0C0B0A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAFAF9'/%3E%3Cpath d='M8 22l5-6 4 3 7-9' stroke='%230C0B0A' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,700;125,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -21,8 +21,28 @@
   <header class="topo">
     <div class="wrap topo-inner">
       <a class="marca" href="#">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 22l5-6 4 3 7-9"/></svg>
-        <span>Raio-X Brasil</span>
+        <svg class="logo" aria-hidden="true" width="49" height="35" viewBox="7 7 42 30">
+          <defs>
+            <clipPath id="logo-cima"><rect class="logo-corte" x="0" y="-12" width="56" height="44"/></clipPath>
+            <clipPath id="logo-baixo"><rect class="logo-corte" x="0" y="32" width="56" height="44"/></clipPath>
+          </defs>
+          <g fill="none" stroke="#319862" stroke-width="2" stroke-linecap="round">
+            <path d="M8.5 17v-2a6.5 6.5 0 0 1 6.5-6.5h2M8.5 27v2a6.5 6.5 0 0 0 6.5 6.5h2"/>
+            <path d="M39 8.5h2a6.5 6.5 0 0 1 6.5 6.5v2M47.5 27v2a6.5 6.5 0 0 1-6.5 6.5h-2"/>
+          </g>
+          <g clip-path="url(#logo-cima)">
+            <rect x="12" y="12" width="32" height="20" rx="3" fill="#319862"/>
+            <path d="M28 14.5 41 22 28 29.5 15 22Z" fill="#EDB711"/>
+            <circle cx="28" cy="22" r="4.5" fill="#2A4E8F"/>
+          </g>
+          <g clip-path="url(#logo-baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+            <rect x="12.75" y="12.75" width="30.5" height="18.5" rx="2.25" stroke="#319862"/>
+            <path d="M28 15.4 39.5 22 28 28.6 16.5 22Z" stroke="#EDB711"/>
+            <circle cx="28" cy="22" r="3.75" stroke="#2A4E8F"/>
+          </g>
+          <path class="barra" d="M12 22h32" stroke="#319862" stroke-width="2" stroke-linecap="round" transform="translate(0 10)" opacity="0"/>
+        </svg>
+        <span>Raio-X do Brasil</span>
       </a>
       <nav class="nav" aria-label="Seções">
         <a href="#resumo">Resumo</a>
@@ -37,15 +57,18 @@
 
   <main id="conteudo">
     <section class="hero wrap">
-      <p class="selo" id="selo-atualizado">Carregando dados…</p>
-      <h1>O Brasil em números, <em>sem complicação.</em></h1>
-      <p class="hero-sub">Impostos, gastos do governo e indicadores da economia explicados em linguagem simples. Os números se atualizam todo dia direto das fontes oficiais. Palavras difíceis têm explicação: é só tocar nelas.</p>
+      <div class="hero-txt">
+        <p class="selo" id="selo-atualizado">Carregando dados…</p>
+        <h1>O Brasil em números, <em>sem complicação.</em></h1>
+        <p class="hero-sub">Impostos, gastos do governo e economia explicados de um jeito simples. Os números vêm direto das fontes oficiais e se atualizam todo dia.</p>
+        <p class="hero-dica">Viu uma palavra sublinhada? Toque nela para ver o que significa.</p>
+      </div>
       <div class="contexto" id="contexto"></div>
     </section>
 
     <section id="resumo" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">01 · Resumo</p>
+        <p class="eyebrow">Resumo</p>
         <h2>Melhorou ou piorou desde a posse?</h2>
         <p class="secao-sub" id="resumo-sub"></p>
       </header>
@@ -55,7 +78,7 @@
 
     <section id="impostos" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">02 · Impostos</p>
+        <p class="eyebrow">Impostos</p>
         <h2>O que mudou nos impostos desde 2023</h2>
         <p class="secao-sub" id="nota-contagem"></p>
       </header>
@@ -67,7 +90,7 @@
 
     <section id="decisoes" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">03 · Decisões e previsões</p>
+        <p class="eyebrow">Decisões e previsões</p>
         <h2>Outras decisões que mexem no seu bolso</h2>
         <p class="secao-sub" id="decisoes-intro"></p>
       </header>
@@ -77,7 +100,7 @@
 
     <section id="gastos" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">04 · Gastos</p>
+        <p class="eyebrow">Gastos</p>
         <h2 id="gastos-titulo">Para onde vai o dinheiro</h2>
         <p class="secao-sub" id="gastos-intro"></p>
       </header>
@@ -87,7 +110,7 @@
 
     <section id="tributos" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">05 · Tributos</p>
+        <p class="eyebrow">Tributos</p>
         <h2>Os impostos que você paga</h2>
         <p class="secao-sub" id="tributos-intro"></p>
       </header>
@@ -97,7 +120,7 @@
 
     <section id="glossario" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">06 · Glossário</p>
+        <p class="eyebrow">Glossário</p>
         <h2>Palavras difíceis, explicadas</h2>
       </header>
       <label class="busca">
@@ -110,7 +133,7 @@
 
     <section id="sobre" class="secao wrap">
       <header class="secao-head">
-        <p class="eyebrow">07 · Sobre</p>
+        <p class="eyebrow">Sobre</p>
         <h2>Como este site funciona</h2>
       </header>
       <div class="sobre">
@@ -136,9 +159,11 @@
 
   <footer class="rodape">
     <div class="wrap">
-      <p>Raio-X Brasil. Dados: Banco Central, IBGE, Tesouro Nacional, Câmara, Senado e Planalto. Viu algum erro? Os dados são abertos e podem ser conferidos nas fontes citadas.</p>
+      <p>Raio-X do Brasil. Dados: Banco Central, IBGE, Tesouro Nacional, Câmara, Senado e Planalto. Viu algum erro? Os dados são abertos e podem ser conferidos nas fontes citadas.</p>
     </div>
   </footer>
+
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-titulo"><div id="detalhe-corpo"></div></dialog>
 
   <div class="popover" id="popover" role="dialog" aria-modal="false" hidden>
     <p class="popover-termo" id="popover-termo"></p>

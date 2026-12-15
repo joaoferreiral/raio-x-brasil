@@ -1,4 +1,4 @@
-# Raio-X Brasil
+# Raio-X do Brasil
 
 Site público que explica, em linguagem simples, o estado do Brasil: impostos, gastos do governo e indicadores da economia. Atualiza sozinho todo dia.
 

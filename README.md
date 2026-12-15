@@ -1,4 +1,4 @@
-# Raio-X Brasil
+# Raio-X do Brasil
 
 O Brasil em números, sem complicação. Impostos, gastos do governo e indicadores da economia explicados em linguagem simples, atualizados todo dia com dados oficiais.
 
@@ -12,7 +12,7 @@ Rode no terminal, dentro desta pasta:
 # 1. Criar o repositório público e subir o código
 git init -b main
 git add .
-git commit -m "Raio-X Brasil: primeira versão"
+git commit -m "Raio-X do Brasil: primeira versão"
 gh repo create raio-x-brasil --public --source=. --push
 
 # 2. Ligar o GitHub Pages usando o GitHub Actions

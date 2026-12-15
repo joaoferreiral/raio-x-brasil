@@ -84,6 +84,10 @@ for (const i of indicadores.itens) {
   if (!['menor', 'maior', 'neutro'].includes(i.melhorQuando)) erro(`indicador ${i.id}: melhorQuando inválido`);
   if (!URL_OK.test(i.fonte?.url || '')) erro(`indicador ${i.id}: fonte inválida`);
   checarTermos(i.explicacao, `indicador ${i.id}`);
+  // Dica curta do "?" no cartão: o que é e como afeta a pessoa.
+  if (!i.dica) erro(`indicador ${i.id}: falta a dica`);
+  else if (i.dica.length > 180) erro(`indicador ${i.id}: dica com mais de 180 caracteres`);
+  if (/—/.test(i.dica || '')) erro(`indicador ${i.id}: não usar travessão (—) na dica`);
   for (const n of i.naoMostra || []) {
     if (!n.texto) erro(`indicador ${i.id}: aviso sem texto`);
     if (/—/.test(n.texto)) erro(`indicador ${i.id}: não usar travessão (—)`);

@@ -12,6 +12,7 @@
     "inicio": "2019-01-01",
     "fim": "2022-12-31"
   },
+  "avisoTitulo": "Eleição 2026",
   "aviso": "Lula foi reeleito no 2º turno de 25/10/2026, com 51,79% dos votos válidos, contra 48,21% de Flávio Bolsonaro (PL). O novo mandato vai de 2027 a 2030.",
   "avisoFonte": {
     "nome": "InfoMoney, apuração do TSE",

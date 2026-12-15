@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X do Brasil · opções de marca</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#009C3B; --amarelo:#FFDF00; --azul:#002776; }
+  * { box-sizing:border-box; margin:0 }
+  body { font-family:'Instrument Sans',system-ui,sans-serif; background:#111; color:#eee; padding:40px 24px; }
+  h1 { font-size:20px; font-weight:600; margin-bottom:6px }
+  .sub { color:#999; font-size:14px; margin-bottom:28px }
+  button { font:inherit; font-size:14px; padding:8px 14px; border-radius:8px; border:1px solid #444; background:#1c1c1c; color:#eee; cursor:pointer; margin-bottom:28px }
+  .opcao { border:1px solid #2a2a2a; border-radius:14px; overflow:hidden; margin-bottom:28px; max-width:860px }
+  .opcao header { padding:14px 18px; border-bottom:1px solid #2a2a2a; font-size:14px; color:#bbb }
+  .opcao header b { color:#fff; margin-right:8px }
+  .linha { display:grid; grid-template-columns:1fr 1fr; }
+  .painel { padding:36px 28px; display:flex; flex-direction:column; gap:28px; align-items:flex-start }
+  .escuro { background:#0C0B0A; color:#FAFAF9; --fg:#FAFAF9 }
+  .claro { background:#FAFAF9; color:#0C0B0A; --fg:#0C0B0A }
+  .lockup { display:flex; align-items:center; gap:12px; font-weight:600; font-size:26px; letter-spacing:-.01em }
+  .lockup svg { height:34px; width:auto }
+  .pequenos { display:flex; align-items:center; gap:18px; font-size:12px; opacity:.7 }
+  .fav { width:32px; height:32px }
+  .fav16 { width:16px; height:16px }
+  .grande svg { height:120px; width:auto }
+  .scan { opacity:0 }
+  .animar .scan { animation: scan 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+  .animar .bracket-l { animation: abreL 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+  .animar .bracket-r { animation: abreR 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes scan { 0%{opacity:0; transform:translateY(0)} 10%{opacity:.9} 90%{opacity:.9} 100%{opacity:0; transform:translateY(var(--curso))} }
+  @keyframes abreL { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-2px)} }
+  @keyframes abreR { 0%,100%{transform:translateX(0)} 50%{transform:translateX(2px)} }
+  @media (prefers-reduced-motion: reduce) { .animar * { animation:none !important } }
+  @media (max-width:640px) { .linha { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<h1>Raio-X do Brasil · marca integrada à bandeira</h1>
+<p class="sub">Bandeira reduzida ao essencial (retângulo, losango, círculo) dentro de um enquadramento de raio-x.</p>
+<button id="anim" aria-pressed="false">▶ Ver animação de exemplo</button>
+
+<!-- Símbolos reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cima"><rect class="corte" x="0" y="-22" width="56" height="44"/></clipPath>
+    <clipPath id="baixo"><rect class="corte" x="0" y="22" width="56" height="44"/></clipPath>
+    <!-- C1: o verde da bandeira vira [ ] -->
+    <symbol id="a" viewBox="0 0 56 44">
+      <path class="bracket-l" d="M16 11.5H11v21h5" fill="none" stroke="#009C3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="bracket-r" d="M40 11.5h5v21h-5" fill="none" stroke="#009C3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M28 13.5 42 22 28 30.5 14 22Z" fill="#FFDF00"/>
+      <circle cx="28" cy="22" r="5" fill="#002776"/>
+      <rect class="scan" style="--curso:30px" x="6" y="7" width="44" height="1.5" rx=".75" fill="currentColor"/>
+    </symbol>
+    <!-- C2: metade revelada pelo raio-x -->
+    <symbol id="b" viewBox="0 0 56 44">
+      <g clip-path="url(#cima)">
+        <rect x="10" y="10" width="36" height="24" rx="3" fill="#009C3B"/>
+        <path d="M28 12.5 43.5 22 28 31.5 12.5 22Z" fill="#FFDF00"/>
+        <circle cx="28" cy="22" r="5.5" fill="#002776"/>
+      </g>
+      <g clip-path="url(#baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="10.75" y="10.75" width="34.5" height="22.5" rx="2.5" stroke="#009C3B"/>
+        <path d="M28 13.5 42 22 28 30.5 14 22Z" stroke="#FFDF00"/>
+        <circle cx="28" cy="22" r="4.75" stroke="#002776"/>
+      </g>
+      <path class="barra" d="M5 22h46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- C2 mono: metade revelada pelo raio-x -->
+    <symbol id="d" viewBox="0 0 56 44">
+      <g clip-path="url(#cima)">
+        <rect x="10" y="10" width="36" height="24" rx="3" fill="#009C3B"/>
+        <path d="M28 12.5 43.5 22 28 31.5 12.5 22Z" fill="#FFDF00"/>
+        <circle cx="28" cy="22" r="5.5" fill="#002776"/>
+      </g>
+      <g clip-path="url(#baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="10.75" y="10.75" width="34.5" height="22.5" rx="2.5" stroke="currentColor"/>
+        <path d="M28 13.5 42 22 28 30.5 14 22Z" stroke="currentColor"/>
+        <circle cx="28" cy="22" r="4.75" stroke="currentColor"/>
+      </g>
+      <path class="barra" d="M5 22h46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- C3: moldura colada, na cor e na curva da bandeira -->
+    <symbol id="c" viewBox="0 0 56 44">
+      <g fill="none" stroke="#009C3B" stroke-width="2" stroke-linecap="round">
+        <path class="bracket-l" d="M8.5 17v-2a6.5 6.5 0 0 1 6.5-6.5h2M8.5 27v2a6.5 6.5 0 0 0 6.5 6.5h2"/>
+        <path class="bracket-r" d="M39 8.5h2a6.5 6.5 0 0 1 6.5 6.5v2M47.5 27v2a6.5 6.5 0 0 1-6.5 6.5h-2"/>
+      </g>
+      <rect x="12" y="12" width="32" height="20" rx="3" fill="#009C3B"/>
+      <path d="M28 14.5 41 22 28 29.5 15 22Z" fill="#FFDF00"/>
+      <circle cx="28" cy="22" r="4.5" fill="#002776"/>
+      <rect class="scan" style="--curso:30px" x="6" y="7" width="44" height="1.5" rx=".75" fill="currentColor"/>
+    </symbol>
+    <!-- C4: C3 + C2 -->
+    <symbol id="e" viewBox="0 0 56 44">
+  <g fill="none" stroke="#009C3B" stroke-width="2" stroke-linecap="round">
+    <path d="M8.5 17v-2a6.5 6.5 0 0 1 6.5-6.5h2M8.5 27v2a6.5 6.5 0 0 0 6.5 6.5h2"/>
+    <path d="M39 8.5h2a6.5 6.5 0 0 1 6.5 6.5v2M47.5 27v2a6.5 6.5 0 0 1-6.5 6.5h-2"/>
+  </g>
+  <g clip-path="url(#cima)">
+    <rect x="12" y="12" width="32" height="20" rx="3" fill="#009C3B"/>
+    <path d="M28 14.5 41 22 28 29.5 15 22Z" fill="#FFDF00"/>
+    <circle cx="28" cy="22" r="4.5" fill="#002776"/>
+  </g>
+  <g clip-path="url(#baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="12.75" y="12.75" width="30.5" height="18.5" rx="2.25" stroke="#009C3B"/>
+    <path d="M28 15.4 39.5 22 28 28.6 16.5 22Z" stroke="#FFDF00"/>
+    <circle cx="28" cy="22" r="3.75" stroke="#002776"/>
+  </g>
+  <path class="barra" d="M8.5 22h39" stroke="#009C3B" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="f" viewBox="0 0 56 44">
+  <g fill="none" stroke="#009C3B" stroke-width="2" stroke-linecap="round">
+    <path d="M8.5 17v-2a6.5 6.5 0 0 1 6.5-6.5h2M8.5 27v2a6.5 6.5 0 0 0 6.5 6.5h2"/>
+    <path d="M39 8.5h2a6.5 6.5 0 0 1 6.5 6.5v2M47.5 27v2a6.5 6.5 0 0 1-6.5 6.5h-2"/>
+  </g>
+  <g clip-path="url(#cima)">
+    <rect x="12" y="12" width="32" height="20" rx="3" fill="#009C3B"/>
+    <path d="M28 14.5 41 22 28 29.5 15 22Z" fill="#FFDF00"/>
+    <circle cx="28" cy="22" r="4.5" fill="#002776"/>
+  </g>
+  <g clip-path="url(#baixo)" fill="none" stroke-width="1.5" stroke-linejoin="round">
+    <rect x="12.75" y="12.75" width="30.5" height="18.5" rx="2.25" stroke="currentColor"/>
+    <path d="M28 15.4 39.5 22 28 28.6 16.5 22Z" stroke="currentColor"/>
+    <circle cx="28" cy="22" r="3.75" stroke="currentColor"/>
+  </g>
+  <path class="barra" d="M8.5 22h39" stroke="#009C3B" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="opcoes"></div>
+
+<script>
+  const ops = [
+    ['e', 'C4 · C3 + C2 (escolhida)', 'Moldura colada da C3 com o corte da C2: em cima cheia, embaixo em contorno, e a barra verde liga os cantos.'],
+    ['f', 'C4 · contorno neutro', 'Igual à C4, com a parte de baixo em branco ou preto conforme o fundo.'],
+    ['a', 'C1 · O verde vira [ ]', 'Colchetes mais finos (traço 2,5 em vez de 5), com pontas arredondadas.'],
+    ['b', 'C2 · Meia radiografia', 'Sem mudança: a parte de baixo em contorno colorido.'],
+    ['d', 'C2 · Meia radiografia, contorno neutro', 'A parte de baixo em contorno de uma cor só: branco no fundo escuro e preto no fundo claro. Fica mais parecida com uma chapa de raio-x.'],
+    ['c', 'C3 · Moldura colada', 'Sem mudança.'],
+  ];
+  const use = (id, cls = '') => `<svg class="${cls}" viewBox="0 0 56 44" role="img" aria-label="Logo Raio-X do Brasil"><use href="#${id}"/></svg>`;
+  const painel = (id, tema) => `<div class="painel ${tema}">
+      <div class="grande">${use(id)}</div>
+      <div class="lockup">${use(id)}<span>Raio-X do Brasil</span></div>
+      <div class="pequenos">${use(id, 'fav')} 32px ${use(id, 'fav16')} 16px</div>
+    </div>`;
+  document.getElementById('opcoes').innerHTML = ops.map(([id, nome, desc]) => `
+    <section class="opcao"><header><b>${nome}</b>${desc}</header>
+      <div class="linha">${painel(id, 'escuro')}${painel(id, 'claro')}</div>
+    </section>`).join('');
+  const btn = document.getElementById('anim');
+  btn.onclick = () => {
+    const on = document.body.classList.toggle('animar');
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '■ Parar animação' : '▶ Ver animação de exemplo';
+    if (on) requestAnimationFrame(barra); else mover(0);
+  };
+  // C2: barra sobe (tudo contorno) e desce (tudo colorido). Bandeira vai de y=10 a y=34.
+  const cortes = document.querySelectorAll('.corte'), barras = document.querySelectorAll('.barra');
+  const mover = (dy) => {
+    cortes[0].setAttribute('y', -22 + dy); cortes[1].setAttribute('y', 22 + dy);
+    barras.forEach((b) => b.setAttribute('transform', `translate(0 ${dy})`));
+  };
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function barra(t) {
+    if (!document.body.classList.contains('animar') || reduzido) return;
+    // seno "achatado" com clamp: pausa curta no topo e no fim
+    mover(Math.max(-14, Math.min(14, -18 * Math.sin(t / 4000 * 2 * Math.PI))));
+    requestAnimationFrame(barra);
+  }
+</script>
+</body>
+</html>

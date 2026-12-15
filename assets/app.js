@@ -18,6 +18,32 @@
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
   const $ = (s) => document.querySelector(s);
+
+  // Logo: parada, é a bandeira completa. A cada 8s (e ao passar o mouse) a barra sobe,
+  // deixando a bandeira só em contorno, e desce, devolvendo a cor. Bandeira vai de y=12 a y=32.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cortes = document.querySelectorAll('.logo-corte');
+    const barra = document.querySelector('.logo .barra');
+    if (cortes.length !== 2 || !barra) return;
+    const DUR = 2400, A = 10; // barra vai de y=32 (base) a y=12 (topo): fica dentro da bandeira, longe dos cantos
+    const suave = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+    let inicio = null, rodando = false;
+    const quadro = (t) => {
+      inicio ??= t;
+      const p = Math.min(1, (t - inicio) / DUR);
+      const dy = A - 2 * A * suave(p < 0.5 ? p * 2 : 2 - p * 2);
+      cortes[0].setAttribute('y', -22 + dy);
+      cortes[1].setAttribute('y', 22 + dy);
+      barra.setAttribute('transform', `translate(0 ${dy})`);
+      barra.setAttribute('opacity', Math.min(1, p / 0.08, (1 - p) / 0.08));
+      if (p < 1) requestAnimationFrame(quadro); else { inicio = null; rodando = false; }
+    };
+    const tocar = () => { if (rodando || document.hidden) return; rodando = true; requestAnimationFrame(quadro); };
+    setInterval(tocar, 8000);
+    document.querySelector('.marca').addEventListener('mouseenter', tocar);
+    setTimeout(tocar, 600);
+  })();
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n, casas = 1) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
@@ -49,11 +75,22 @@
     const atual = new Date(ind.atualizadoEm);
     $('#selo-atualizado').textContent = `Atualizado em ${atual.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Recife' })}`;
     const g = ctx.governoAtual;
-    let html = `<div class="caixa"><span class="icone" aria-hidden="true">🏛️</span><div><strong>Governo atual: ${esc(g.presidente)} (${esc(g.partido)}), mandato ${esc(g.mandato)}</strong>
-      <p>${esc(ctx.baseComparacao.explicacao)}</p></div></div>`;
+    const ini = new Date(g.inicio), fim = new Date(g.fim);
+    const pct = Math.round(Math.min(1, Math.max(0, (Date.now() - ini) / (fim - ini))) * 100);
+    const ico = (d) => `<span class="ctx-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${d}</svg></span>`;
+    let html = `<article class="ctx-card">
+      <p class="ctx-rot">${ico('<path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/>')}Quem governa</p>
+      <p class="ctx-titulo">${esc(g.presidente)} <span>(${esc(g.partido)})</span></p>
+      <div class="ctx-barra" role="img" aria-label="${pct}% do mandato ${esc(g.mandato)} já passou"><i style="width:${pct}%"></i></div>
+      <p class="ctx-meta"><span>Mandato ${esc(g.mandato)}</span><span>${pct}% já passou</span></p>
+      <p class="ctx-txt">${esc(ctx.baseComparacao.explicacao)}</p>
+    </article>`;
     if (ctx.aviso) {
-      html += `<div class="caixa"><span class="icone" aria-hidden="true">🗳️</span><div><p>${rich(ctx.aviso)}</p>
-        ${ctx.avisoFonte ? `<p>${link(ctx.avisoFonte)}</p>` : ''}</div></div>`;
+      html += `<article class="ctx-card">
+        <p class="ctx-rot">${ico('<path d="M4 13h16v8H4zM8 13V4h8v9M10.5 8.5l1.5 1.5 3-3"/>')}${esc(ctx.avisoTitulo || 'Aviso')}</p>
+        <p class="ctx-txt">${rich(ctx.aviso)}</p>
+        ${ctx.avisoFonte ? `<p class="ctx-fonte">Fonte: ${link(ctx.avisoFonte)}</p>` : ''}
+      </article>`;
     }
     $('#contexto').innerHTML = html;
     $('#explicacao-base').textContent = ctx.baseComparacao.explicacao;
@@ -73,17 +110,26 @@
     const delta = i.valor - i.valorAntes;
     const rel = Math.abs(delta) / Math.max(Math.abs(i.valorAntes), 1e-9);
     const sobe = delta > 0;
-    const seta = Math.abs(delta) < 1e-9 ? '=' : sobe ? '▲' : '▼';
+    const parado = Math.abs(delta) < 1e-9;
     if (i.melhorQuando === 'neutro') {
-      const t = Math.abs(delta) < 1e-9 ? 'Igual' : sobe ? 'Subiu' : 'Caiu';
-      return { classe: 'neutro', texto: `${seta} ${t}` };
+      return parado ? { classe: 'neutro', icone: 'igual', texto: 'Igual' }
+        : { classe: 'neutro', icone: sobe ? 'subiu' : 'caiu', texto: sobe ? 'Subiu' : 'Caiu' };
     }
     let melhorou = i.melhorQuando === 'menor' ? delta < 0 : delta > 0;
     if (i.id === 'salario' && Number.isFinite(i.ganhoReal)) melhorou = i.ganhoReal > 0;
-    if (rel < 0.01 && i.id !== 'salario') return { classe: 'neutro', texto: `${seta} Estável` };
-    return melhorou ? { classe: 'bom', texto: `${seta} Melhorou` } : { classe: 'ruim', texto: `${seta} Piorou` };
+    if (rel < 0.01 && i.id !== 'salario') return { classe: 'neutro', icone: 'igual', texto: parado ? 'Igual' : 'Estável' };
+    return melhorou ? { classe: 'bom', icone: 'bom', texto: 'Melhorou' } : { classe: 'ruim', icone: 'ruim', texto: 'Piorou' };
   }
 
+  // Ícones dos selos: o selo diz se foi bom ou ruim; a direção do número fica na frase do cartão.
+  const ICONES = {
+    bom: '<path d="M4 12.5l5 5L20 6.5"/>',
+    ruim: '<path d="M12 4 2.5 20h19L12 4z"/><path d="M12 10v4.5M12 17.5v.01"/>',
+    igual: '<path d="M5 9h14M5 15h14"/>',
+    subiu: '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>',
+    caiu: '<path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/>',
+  };
+  const selo = (a) => `<span class="badge ${a.classe}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[a.icone]}</svg>${a.texto}</span>`;
   function variacao(i, antes = i.valorAntes, depois = i.valor) {
     const d = depois - antes;
     const sinal = d > 0 ? '+' : d < 0 ? '−' : '';
@@ -201,32 +247,48 @@
   }
   const indicadoresPorId = new Map();
 
+  // Mini gráfico dos últimos 12 meses, só para dar a ideia da tendência no cartão.
+  function spark(i) {
+    const s = historico.series[i.id];
+    if (!s) return '';
+    const pts = recorte(s, 365);
+    if (pts.length < 2) return '';
+    const t0 = tempo(pts[0][0]), t1 = tempo(pts.at(-1)[0]);
+    const vs = pts.map((p) => p[1]);
+    const min = Math.min(...vs), max = Math.max(...vs);
+    const x = (d) => (((tempo(d) - t0) / (t1 - t0 || 1)) * 100).toFixed(2);
+    const y = (v) => (max === min ? 16 : 30 - ((v - min) / (max - min)) * 28).toFixed(2);
+    const d = pts.map(([dt, v], k) => (!k ? `M${x(dt)} ${y(v)}` : s.degrau ? `H${x(dt)}V${y(v)}` : `L${x(dt)} ${y(v)}`)).join('');
+    return `<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+  }
+  const comNum = (f) => f.num + (f.un ? ' ' + esc(f.un) : '');
+  function extraSalario(i) {
+    if (i.id !== 'salario' || !Number.isFinite(i.ganhoReal)) return '';
+    return `<p class="ind-extra${i.ganhoReal < 0 ? ' ruim' : ''}">${i.ganhoReal >= 0 ? 'Ganho' : 'Perda'} real de ${fmt(Math.abs(i.ganhoReal), 1)}% acima da inflação</p>`;
+  }
+
   function renderIndicadores(ind) {
-    $('#indicadores').innerHTML = ind.itens.map((i) => {
+    $('#indicadores').innerHTML = ind.itens.map((i, k) => {
       indicadoresPorId.set(i.id, i);
       const a = avaliar(i);
       const v = valorFmt(i, i.valor);
-      const antes = valorFmt(i, i.valorAntes);
-      let extra = '';
-      if (i.id === 'salario' && Number.isFinite(i.ganhoReal)) {
-        extra = `<p class="ind-extra${i.ganhoReal < 0 ? ' ruim' : ''}">${i.ganhoReal >= 0 ? 'Ganho' : 'Perda'} real de ${fmt(Math.abs(i.ganhoReal), 1)}% acima da inflação</p>`;
-      }
-      return `<article class="card">
-        <div class="ind-topo"><h3 class="ind-nome">${esc(i.nome)}</h3><span class="badge ${a.classe}">${a.texto}</span></div>
+      const dica = i.dica ? `<span class="dica"><button type="button" class="dica-btn" aria-label="O que é ${esc(i.nome)}?" aria-describedby="dica-${esc(i.id)}">?</button><span class="dica-txt" role="tooltip" id="dica-${esc(i.id)}">${esc(i.dica)}</span></span>` : '';
+      return `<article class="card ind-card" style="--i:${k}">
+        <div class="ind-topo"><div class="ind-nome-box"><h3 class="ind-nome">${esc(i.nome)}</h3>${dica}</div>${selo(a)}</div>
         <div><p class="ind-valor">${v.num}${v.un ? `<small>${esc(v.un)}</small>` : ''}</p><p class="ind-ref">${esc(i.referencia)}</p></div>
-        <div class="ind-comp"><span>Em ${esc(i.referenciaAntes)}: <b>${antes.num}${antes.un ? ' ' + esc(antes.un) : ''}</b></span><b class="var">${variacao(i)}</b></div>
-        ${historico.series[i.id] ? `<div class="graf" data-graf-box="${i.id}">${grafico(i)}</div>` : ''}
-        ${extra}
-        ${componentes(i)}
-        <p class="ind-exp">${rich(i.explicacao)}</p>
-        ${naoMostra(i)}
-        <p class="fonte">Fonte: ${link(i.fonte)}</p>
+        ${spark(i)}
+        <p class="ind-comp">Era <b>${comNum(valorFmt(i, i.valorAntes))}</b> em ${esc(i.referenciaAntes)} · <b>${variacao(i)}</b></p>
+        ${extraSalario(i)}
+        <button type="button" class="ind-mais" data-abrir="${esc(i.id)}">Entender esse número <span aria-hidden="true">→</span></button>
       </article>`;
     }).join('');
+    if (ind.avisosColeta?.length) {
+      $('#indicadores').insertAdjacentHTML('afterend', `<p class="avisos-coleta">Alguns números podem estar desatualizados: a fonte oficial não respondeu na última atualização.</p>`);
+    }
 
     const acc = ind.inflacaoAcumuladaDesdeBase;
     if (acc && Number.isFinite(acc.valor)) {
-      $('#nota-inflacao').innerHTML = `Inflação acumulada desde o início do mandato: <b>${fmt(acc.valor, 1)}%</b> (até ${esc(acc.ate)}). Ou seja, o que custava R$ 100 passou a custar R$ ${fmt(100 + acc.valor, 2)}.`;
+      $('#nota-inflacao').innerHTML = `Inflação acumulada desde o início do mandato: <b>${fmt(acc.valor, 1)}%</b> (até ${esc(acc.ate)}). Ou seja, o que custava R$&nbsp;100 passou a custar R$&nbsp;${fmt(100 + acc.valor, 2)}.`;
     }
   }
 
@@ -373,6 +435,30 @@
       `<li><time datetime="${esc(i.data)}">${dataBR(i.data)}</time>${esc(i.texto)}</li>`).join('');
   }
 
+  // ---------- Janela de detalhe do indicador ----------
+  const detalhe = $('#detalhe');
+  function abrirDetalhe(id) {
+    const i = indicadoresPorId.get(id);
+    if (!i) return;
+    const a = avaliar(i);
+    const v = valorFmt(i, i.valor);
+    $('#detalhe-corpo').innerHTML = `
+      <div class="det-topo"><h2 id="detalhe-titulo">${esc(i.nome)}</h2><button type="button" class="det-fechar" data-fechar aria-label="Fechar">×</button></div>
+      <div class="ind-topo"><div><p class="ind-valor">${v.num}${v.un ? `<small>${esc(v.un)}</small>` : ''}</p><p class="ind-ref">${esc(i.referencia)}</p></div>${selo(a)}</div>
+      <p class="det-exp">${rich(i.explicacao)}</p>
+      <div class="ind-comp"><span>Em ${esc(i.referenciaAntes)}: <b>${comNum(valorFmt(i, i.valorAntes))}</b></span><b class="var">${variacao(i)}</b></div>
+      ${extraSalario(i)}
+      ${historico.series[i.id] ? `<div class="graf" data-graf-box="${esc(i.id)}">${grafico(i)}</div>` : ''}
+      ${componentes(i)}
+      ${naoMostra(i)}
+      <p class="fonte">Fonte: ${link(i.fonte)}${i.verificadoEm ? ` · Conferido em ${esc(i.verificadoEm)}` : ''}</p>`;
+    detalhe.showModal();
+    detalhe.scrollTop = 0;
+  }
+  detalhe.addEventListener('close', fecharTermo);
+  // Clique fora da caixa (no fundo escuro) fecha.
+  detalhe.addEventListener('click', (e) => { if (e.target === detalhe) detalhe.close(); });
+
   // ---------- Popover ----------
   const pop = $('#popover');
   let aberto = null;
@@ -382,12 +468,14 @@
     if (!g) return;
     $('#popover-termo').textContent = g.termo;
     $('#popover-def').textContent = g.definicao;
+    // Dentro da janela de detalhe, o popover precisa morar nela para ficar por cima.
+    const casa = btn.closest('dialog') || document.body;
+    if (pop.parentElement !== casa) casa.append(pop);
     pop.hidden = false;
     const r = btn.getBoundingClientRect();
     const w = pop.offsetWidth;
-    const left = Math.min(Math.max(16, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - w - 16);
-    pop.style.left = `${left}px`;
-    pop.style.top = `${r.bottom + window.scrollY + 8}px`;
+    pop.style.left = `${Math.min(Math.max(16, r.left), document.documentElement.clientWidth - w - 16)}px`;
+    pop.style.top = `${r.bottom + 8}px`;
     aberto = btn;
     btn.setAttribute('aria-expanded', 'true');
   }
@@ -402,6 +490,13 @@
     const termo = e.target.closest('.termo');
     if (termo) { e.preventDefault(); aberto === termo ? fecharTermo() : (fecharTermo(), abrirTermo(termo)); return; }
     if (!e.target.closest('#popover')) fecharTermo();
+    // "?" no toque: abre e fecha a dica (no mouse ela já aparece no hover).
+    const dicaBtn = e.target.closest('.dica-btn');
+    document.querySelectorAll('.dica.aberta').forEach((d) => { if (d !== dicaBtn?.parentElement) d.classList.remove('aberta'); });
+    if (dicaBtn) { dicaBtn.parentElement.classList.toggle('aberta'); return; }
+    const abrir = e.target.closest('[data-abrir]');
+    if (abrir) { abrirDetalhe(abrir.dataset.abrir); return; }
+    if (e.target.closest('[data-fechar]')) { detalhe.close(); return; }
     const chip = e.target.closest('[data-filtro]');
     if (chip) { filtro = chip.dataset.filtro; renderFiltros(); renderMedidas(); }
     const per = e.target.closest('[data-periodo]');
@@ -421,8 +516,36 @@
   }
   document.addEventListener('pointermove', ponteiro);
   document.addEventListener('pointerdown', ponteiro);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharTermo(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    fecharTermo();
+    document.querySelectorAll('.dica.aberta').forEach((d) => d.classList.remove('aberta'));
+  });
   window.addEventListener('resize', fecharTermo);
+  // Popover é fixo na tela: ao rolar, fecha para não ficar solto.
+  document.addEventListener('scroll', fecharTermo, { capture: true, passive: true });
+
+  // ---------- Menu: marca a seção visível ----------
+  (() => {
+    const links = new Map([...document.querySelectorAll('.nav a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+    const nav = $('.nav');
+    let atual = null;
+    const marcar = (id) => {
+      if (id === atual) return;
+      atual = id;
+      links.forEach((a, k) => (k === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      const a = links.get(id);
+      // No celular o menu rola de lado: mantém o item ativo à vista sem mexer na rolagem da página.
+      if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 12 });
+    };
+    // Conta como "atual" a seção que cruza uma faixa logo abaixo do topo.
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) marcar(e.target.id); });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    links.forEach((_, id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+    // No topo da página, nada fica marcado.
+    addEventListener('scroll', () => { if (scrollY < 200) { links.forEach((a) => a.removeAttribute('aria-current')); atual = null; } }, { passive: true });
+  })();
 
   // ---------- Início ----------
   (async () => {
