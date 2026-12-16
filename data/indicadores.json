@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-16T03:37:21.619Z",
+  "atualizadoEm": "2026-12-16T17:03:50.213Z",
   "itens": [
     {
       "id": "ipca12m",
@@ -251,8 +251,8 @@
       "unidade": "R$",
       "casas": 2,
       "prefixo": true,
-      "valor": 5.7868,
-      "referencia": "15/12/2026",
+      "valor": 5.7691,
+      "referencia": "16/12/2026",
       "valorAntes": 5.2177,
       "referenciaAntes": "30/12/2022",
       "melhorQuando": "neutro",
@@ -306,7 +306,7 @@
         "tipo": "sgs",
         "serie": 1619
       },
-      "verificadoEm": "15/12/2026",
+      "verificadoEm": "16/12/2026",
       "naoMostra": [
         {
           "texto": "Nenhuma aposentadoria do INSS pode ser menor que o salário mínimo. Por isso, cada aumento do mínimo também aumenta o gasto da Previdência.",
@@ -384,6 +384,9 @@
     "ate": "nov/2026"
   },
   "avisosColeta": [
-    "salario: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/1?formato=json -> HTTP 304"
+    "desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/last%201 -> HTTP 403",
+    "pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/last%201/c11255/90707 -> HTTP 403",
+    "histórico desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/201901-209912 -> HTTP 403",
+    "histórico pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/201901-209904/c11255/90707 -> HTTP 403"
   ]
 }
