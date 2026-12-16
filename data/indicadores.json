@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-16T17:03:50.213Z",
+  "atualizadoEm": "2026-12-16T18:47:28.262Z",
   "itens": [
     {
       "id": "ipca12m",
@@ -383,10 +383,5 @@
     "valor": 19.47,
     "ate": "nov/2026"
   },
-  "avisosColeta": [
-    "desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/last%201 -> HTTP 403",
-    "pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/last%201/c11255/90707 -> HTTP 403",
-    "histórico desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/201901-209912 -> HTTP 403",
-    "histórico pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/201901-209904/c11255/90707 -> HTTP 403"
-  ]
+  "avisosColeta": []
 }
