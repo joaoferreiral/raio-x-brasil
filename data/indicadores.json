@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-17T14:58:52.469Z",
+  "atualizadoEm": "2026-12-18T14:50:30.008Z",
   "itens": [
     {
       "id": "ipca12m",
@@ -21,7 +21,7 @@
         "tipo": "sgs",
         "serie": 13522
       },
-      "verificadoEm": "17/12/2026",
+      "verificadoEm": "18/12/2026",
       "naoMostra": [
         {
           "texto": "Inflação menor não quer dizer preços menores. Quer dizer que os preços sobem mais devagar. O que subiu antes continua mais caro."
@@ -88,7 +88,7 @@
       "auto": {
         "tipo": "sidra-desemprego"
       },
-      "verificadoEm": "17/12/2026",
+      "verificadoEm": "18/12/2026",
       "naoMostra": [
         {
           "texto": "A taxa só conta quem está procurando emprego. Quem desistiu de procurar, o [[Desalentado]], fica de fora. Eles eram 3,6% das pessoas que trabalham, procuram ou desistiram de procurar no fim de 2022, e 2,2% em jul-set/2026.",
@@ -205,7 +205,7 @@
           "texto": "PIB maior não quer dizer renda maior para todo mundo. Ele mostra o total produzido no país, não como esse dinheiro se divide."
         }
       ],
-      "verificadoEm": "17/12/2026"
+      "verificadoEm": "18/12/2026"
     },
     {
       "id": "dbgg",
@@ -227,7 +227,7 @@
         "tipo": "sgs",
         "serie": 13762
       },
-      "verificadoEm": "17/12/2026",
+      "verificadoEm": "18/12/2026",
       "naoMostra": [
         {
           "texto": "A dívida sobe quando o governo gasta mais do que arrecada, mas também quando os juros estão altos, porque os [[Juros da dívida]] se somam a ela. E cai, em % do PIB, quando a economia cresce mais rápido.",
@@ -251,8 +251,8 @@
       "unidade": "R$",
       "casas": 2,
       "prefixo": true,
-      "valor": 5.7691,
-      "referencia": "16/12/2026",
+      "valor": 5.7256,
+      "referencia": "17/12/2026",
       "valorAntes": 5.2177,
       "referenciaAntes": "30/12/2022",
       "melhorQuando": "neutro",
@@ -266,7 +266,7 @@
         "tipo": "sgs",
         "serie": 1
       },
-      "verificadoEm": "17/12/2026",
+      "verificadoEm": "18/12/2026",
       "naoMostra": [
         {
           "texto": "O dólar também sobe e desce por causa de coisas de fora do Brasil, como os juros nos Estados Unidos e a força do dólar no mundo.",
@@ -306,7 +306,7 @@
         "tipo": "sgs",
         "serie": 1619
       },
-      "verificadoEm": "17/12/2026",
+      "verificadoEm": "18/12/2026",
       "naoMostra": [
         {
           "texto": "Nenhuma aposentadoria do INSS pode ser menor que o salário mínimo. Por isso, cada aumento do mínimo também aumenta o gasto da Previdência.",
@@ -383,5 +383,7 @@
     "valor": 19.47,
     "ate": "nov/2026"
   },
-  "avisosColeta": []
+  "avisosColeta": [
+    "selic: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json -> HTTP 304"
+  ]
 }
