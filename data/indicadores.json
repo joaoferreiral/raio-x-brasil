@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-23T15:39:31.559Z",
+  "atualizadoEm": "2026-12-24T15:37:51.675Z",
   "itens": [
     {
       "id": "ipca12m",
@@ -383,5 +383,21 @@
     "valor": 19.47,
     "ate": "nov/2026"
   },
-  "avisosColeta": []
+  "avisosColeta": [
+    "ipca12m: https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json -> HTTP 403",
+    "selic: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json -> HTTP 403",
+    "desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/last%201 -> HTTP 403",
+    "pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/last%201/c11255/90707 -> HTTP 403",
+    "dbgg: https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/1?formato=json -> HTTP 403",
+    "dolar: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json -> HTTP 403",
+    "salario: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/1?formato=json -> HTTP 403",
+    "inflacao acumulada: https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=02/01/2023&dataFinal=24/12/2026 -> HTTP 403",
+    "histórico ipca12m: https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2019&dataFinal=24/12/2026 -> HTTP 403",
+    "histórico selic: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2019&dataFinal=24/12/2026 -> HTTP 403",
+    "histórico desemprego: https://apisidra.ibge.gov.br/values/t/6381/n1/all/v/4099/p/201901-209912 -> HTTP 403",
+    "histórico pib: https://apisidra.ibge.gov.br/values/t/5932/n1/all/v/6562/p/201901-209904/c11255/90707 -> HTTP 403",
+    "histórico dbgg: https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json&dataInicial=01/01/2019&dataFinal=24/12/2026 -> HTTP 403",
+    "histórico dolar: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2019&dataFinal=24/12/2026 -> HTTP 403",
+    "histórico salario: https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados?formato=json&dataInicial=01/01/2019&dataFinal=24/12/2026 -> HTTP 403"
+  ]
 }
